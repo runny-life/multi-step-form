@@ -1,0 +1,50 @@
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.label {
+  font-size: 0.875rem;
+  color: $color-blue-950;
+}
+
+.error {
+  font-size: 0.875rem;
+  font-weight: $fw-bold;
+  color: $color-red-500;
+}
+
+.input {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  border: 1px solid $color-purple-200;
+  border-radius: 0.5rem;
+  color: $color-blue-950;
+  font-weight: $fw-medium;
+  transition: border-color 0.2s;
+
+  &::placeholder {
+    color: $color-grey-500;
+  }
+
+  &:hover,
+  &:focus-visible {
+    border-color: $color-purple-600;
+  }
+}
+
+.invalid {
+  border-color: $color-red-500;
+
+  &:hover,
+  &:focus-visible {
+    border-color: $color-red-500;
+  }
+}
