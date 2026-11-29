@@ -4,6 +4,7 @@ import StepInfo from '@/components/StepInfo/StepInfo';
 import StepLayout from '@/components/StepLayout/StepLayout';
 import StepPlan from '@/components/StepPlan/StepPlan';
 import StepAddons from '@/components/StepAddons/StepAddons';
+import StepSummary from '@/components/StepSummary/StepSummary';
 import { STEPS } from '@/data/steps';
 import { ACTIONS, formReducer, initialState } from '@/state/formReducer';
 import styles from './App.module.scss';
@@ -15,6 +16,7 @@ export default function App() {
   const goToStep = (nextStep) => dispatch({ type: ACTIONS.GO_TO_STEP, step: nextStep });
   const handleNext = () => goToStep(step + 1);
   const handleBack = () => goToStep(step - 1);
+  const handleChangePlan = () => goToStep(STEPS.PLAN);
 
   const handleInfoChange = (field, value) => dispatch({ type: ACTIONS.SET_INFO, field, value });
   const handlePlanChange = (planId) => dispatch({ type: ACTIONS.SET_PLAN, planId });
@@ -42,6 +44,17 @@ export default function App() {
             addonIds={state.addonIds}
             billing={state.billing}
             onToggle={handleAddonToggle}
+            onNext={handleNext}
+            onBack={handleBack}
+          />
+        );
+      case STEPS.SUMMARY:
+        return (
+          <StepSummary
+            planId={state.planId}
+            addonIds={state.addonIds}
+            billing={state.billing}
+            onChangePlan={handleChangePlan}
             onNext={handleNext}
             onBack={handleBack}
           />
