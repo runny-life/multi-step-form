@@ -1,0 +1,56 @@
+.wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+  margin-top: 1.5rem;
+  padding: 0.875rem;
+  border-radius: 0.5rem;
+  background: $color-blue-100;
+
+  @include tablet {
+    margin-top: 2rem;
+  }
+}
+
+.label {
+  font-size: 0.875rem;
+  font-weight: $fw-bold;
+  color: $color-grey-500;
+  transition: color 0.2s;
+}
+
+.active {
+  color: $color-blue-950;
+}
+
+.switch {
+  position: relative;
+  width: 2.375rem;
+  height: 1.25rem;
+  padding: 0;
+  border: 0;
+  border-radius: 0.625rem;
+  background: $color-blue-950;
+  transition: background-color 0.2s;
+
+  &::after {
+    content: '';
+    position: absolute;
+    top: 0.25rem;
+    left: 0.25rem;
+    width: 0.75rem;
+    height: 0.75rem;
+    border-radius: 50%;
+    background: $color-white;
+    transition: transform 0.2s;
+  }
+
+  &[aria-checked='true']::after {
+    transform: translateX(1.125rem);
+  }
+
+  &:hover {
+    background: $color-purple-600;
+  }
+}
