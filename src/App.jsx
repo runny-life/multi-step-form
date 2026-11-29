@@ -1,10 +1,11 @@
 import { useReducer } from 'react';
 import Sidebar from '@/components/Sidebar/Sidebar';
+import StepInfo from '@/components/StepInfo/StepInfo';
 import StepLayout from '@/components/StepLayout/StepLayout';
+import StepPlan from '@/components/StepPlan/StepPlan';
+import { STEPS } from '@/data/steps';
 import { ACTIONS, formReducer, initialState } from '@/state/formReducer';
 import styles from './App.module.scss';
-import StepInfo from '@/components/StepInfo/StepInfo.jsx';
-import { STEPS } from '@/data/steps.js';
 
 export default function App() {
   const [state, dispatch] = useReducer(formReducer, initialState);
@@ -13,25 +14,44 @@ export default function App() {
   const goToStep = (nextStep) => dispatch({ type: ACTIONS.GO_TO_STEP, step: nextStep });
   const handleNext = () => goToStep(step + 1);
   const handleBack = () => goToStep(step - 1);
+
   const handleInfoChange = (field, value) => dispatch({ type: ACTIONS.SET_INFO, field, value });
+  const handlePlanChange = (planId) => dispatch({ type: ACTIONS.SET_PLAN, planId });
+  const handleBillingChange = (billing) => dispatch({ type: ACTIONS.SET_BILLING, billing });
+
+  const renderStep = () => {
+    switch (step) {
+      case STEPS.INFO:
+        return <StepInfo info={state.info} onChange={handleInfoChange} onNext={handleNext} />;
+      case STEPS.PLAN:
+        return (
+          <StepPlan
+            planId={state.planId}
+            billing={state.billing}
+            onPlanChange={handlePlanChange}
+            onBillingChange={handleBillingChange}
+            onNext={handleNext}
+            onBack={handleBack}
+          />
+        );
+      default:
+        return (
+          <StepLayout
+            title={`Step ${step + 1}`}
+            description="Заглушка"
+            step={step}
+            onSubmit={handleNext}
+            onBack={handleBack}
+          />
+        );
+    }
+  };
 
   return (
     <main className={styles.page}>
       <div className={styles.card}>
         <Sidebar currentStep={step} />
-        <div className={styles.form}>
-          {step === STEPS.INFO ? (
-            <StepInfo info={state.info} onChange={handleInfoChange} onNext={handleNext} />
-          ) : (
-            <StepLayout
-              title={`Step ${step + 1}`}
-              description="Заглушка"
-              step={step}
-              onSubmit={handleNext}
-              onBack={handleBack}
-            />
-          )}
-        </div>
+        <div className={styles.form}>{renderStep()}</div>
       </div>
     </main>
   );

@@ -1,0 +1,82 @@
+.plans {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+
+  @include tablet {
+    flex-direction: row;
+    gap: 1rem;
+  }
+}
+
+.legend {
+  @include visually-hidden;
+}
+
+.card {
+  display: flex;
+  flex: 1;
+  align-items: flex-start;
+  gap: 1rem;
+  padding: 0.875rem 1rem;
+  border: 1px solid $color-purple-200;
+  border-radius: 0.5rem;
+  cursor: pointer;
+  transition:
+    border-color 0.2s,
+    background-color 0.2s;
+
+  &:hover {
+    border-color: $color-purple-600;
+  }
+
+  &:has(.input:checked) {
+    border-color: $color-purple-600;
+    background: $color-blue-50;
+  }
+
+  // Нативный input скрыт, поэтому фокус рисуем на карточке
+  &:has(.input:focus-visible) {
+    outline: 2px solid $color-purple-600;
+    outline-offset: 2px;
+  }
+
+  @include tablet {
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 2.5rem;
+    padding: 1rem 1rem 1.25rem;
+  }
+}
+
+.input {
+  @include visually-hidden;
+}
+
+.icon {
+  flex-shrink: 0;
+}
+
+.info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.name {
+  font-weight: $fw-bold;
+}
+
+.price {
+  font-size: 0.875rem;
+  color: $color-grey-500;
+}
+
+.bonus {
+  font-size: 0.75rem;
+  color: $color-blue-950;
+}
