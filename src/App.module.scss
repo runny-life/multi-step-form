@@ -1,0 +1,56 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+
+  @include tablet {
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+  }
+}
+
+.card {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+
+  @include tablet {
+    flex: none;
+    flex-direction: row;
+    width: 100%;
+    max-width: 58.75rem;
+    min-height: 37.5rem;
+    padding: 1rem;
+    border-radius: 1rem;
+    background: $color-white;
+    box-shadow: 0 25px 40px -20px hsla(213, 96%, 18%, 0.2);
+  }
+}
+
+.form {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+
+  @include tablet {
+    padding: 2.5rem 5.25rem 1rem 6.25rem;
+  }
+}
+
+.content {
+  position: relative;
+  margin: -4.5rem 1rem 0;
+  padding: 2rem 1.5rem;
+  border-radius: 0.75rem;
+  background: $color-white;
+  box-shadow: 0 25px 40px -20px hsla(213, 96%, 18%, 0.2);
+
+  @include tablet {
+    flex: 1;
+    margin: 0;
+    padding: 0;
+    background: none;
+    box-shadow: none;
+  }
+}

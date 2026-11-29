@@ -1,0 +1,77 @@
+.sidebar {
+  height: 10.75rem;
+  padding-top: 2rem;
+  background: url('../../assets/images/bg-sidebar-mobile.svg') center / cover no-repeat;
+
+  @include tablet {
+    flex: 0 0 17.125rem;
+    height: auto;
+    padding: 2.5rem 2rem;
+    border-radius: 0.75rem;
+    background-image: url('../../assets/images/bg-sidebar-desktop.svg');
+  }
+}
+
+.list {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  @include tablet {
+    flex-direction: column;
+    justify-content: flex-start;
+    gap: 2rem;
+  }
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.circle {
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border: 1px solid $color-white;
+  border-radius: 50%;
+  color: $color-white;
+  font-size: 0.875rem;
+  font-weight: $fw-bold;
+}
+
+.active {
+  border-color: $color-blue-200;
+  background: $color-blue-200;
+  color: $color-blue-950;
+}
+
+.text {
+  @include visually-hidden;
+
+  @include tablet {
+    @include not-visually-hidden;
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+}
+
+.stepNumber {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  color: $color-blue-300;
+}
+
+.label {
+  font-size: 0.875rem;
+  font-weight: $fw-bold;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: $color-white;
+}
