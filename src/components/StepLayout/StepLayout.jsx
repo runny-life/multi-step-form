@@ -1,6 +1,5 @@
 import styles from './StepLayout.module.scss';
 import StepNavigation from '@/components/StepNavigation/StepNavigation';
-import { STEPS } from '@/data/steps';
 
 export default function StepLayout({ title, description, step, onSubmit, onBack, children }) {
   const handleSubmit = (event) => {
@@ -15,7 +14,7 @@ export default function StepLayout({ title, description, step, onSubmit, onBack,
         <p className={styles.description}>{description}</p>
         {children}
       </div>
-      {step !== STEPS.THANKS && <StepNavigation step={step} onBack={onBack} />}
+      <StepNavigation step={step} onBack={onBack} />
     </form>
   );
 }
