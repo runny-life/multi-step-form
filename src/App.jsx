@@ -3,6 +3,7 @@ import Sidebar from '@/components/Sidebar/Sidebar';
 import StepInfo from '@/components/StepInfo/StepInfo';
 import StepLayout from '@/components/StepLayout/StepLayout';
 import StepPlan from '@/components/StepPlan/StepPlan';
+import StepAddons from '@/components/StepAddons/StepAddons';
 import { STEPS } from '@/data/steps';
 import { ACTIONS, formReducer, initialState } from '@/state/formReducer';
 import styles from './App.module.scss';
@@ -18,6 +19,7 @@ export default function App() {
   const handleInfoChange = (field, value) => dispatch({ type: ACTIONS.SET_INFO, field, value });
   const handlePlanChange = (planId) => dispatch({ type: ACTIONS.SET_PLAN, planId });
   const handleBillingChange = (billing) => dispatch({ type: ACTIONS.SET_BILLING, billing });
+  const handleAddonToggle = (addonId) => dispatch({ type: ACTIONS.TOGGLE_ADDON, addonId });
 
   const renderStep = () => {
     switch (step) {
@@ -30,6 +32,16 @@ export default function App() {
             billing={state.billing}
             onPlanChange={handlePlanChange}
             onBillingChange={handleBillingChange}
+            onNext={handleNext}
+            onBack={handleBack}
+          />
+        );
+      case STEPS.ADDONS:
+        return (
+          <StepAddons
+            addonIds={state.addonIds}
+            billing={state.billing}
+            onToggle={handleAddonToggle}
             onNext={handleNext}
             onBack={handleBack}
           />

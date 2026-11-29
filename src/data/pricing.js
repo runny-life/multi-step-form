@@ -18,18 +18,18 @@ export const ADDONS = [
     id: 'online',
     name: 'Online service',
     description: 'Access to multiplayer games',
-    pricing: { monthly: 1, yearly: 10 },
+    price: { monthly: 1, yearly: 10 },
   },
   {
     id: 'storage',
     name: 'Larger storage',
     description: 'Extra 1TB of cloud save',
-    pricing: { monthly: 2, yearly: 20 },
+    price: { monthly: 2, yearly: 20 },
   },
   {
     id: 'profile',
     name: 'Customizable profile',
     description: 'Custom theme on your profile',
-    pricing: { monthly: 2, yearly: 20 },
+    price: { monthly: 2, yearly: 20 },
   },
 ];
