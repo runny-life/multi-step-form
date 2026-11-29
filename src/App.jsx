@@ -1,10 +1,10 @@
-import { useReducer } from 'react';
+import { useEffect, useReducer, useRef } from 'react';
 import Sidebar from '@/components/Sidebar/Sidebar';
-import StepInfo from '@/components/StepInfo/StepInfo';
-import StepLayout from '@/components/StepLayout/StepLayout';
-import StepPlan from '@/components/StepPlan/StepPlan';
 import StepAddons from '@/components/StepAddons/StepAddons';
+import StepInfo from '@/components/StepInfo/StepInfo';
+import StepPlan from '@/components/StepPlan/StepPlan';
 import StepSummary from '@/components/StepSummary/StepSummary';
+import StepThanks from '@/components/StepThanks/StepThanks';
 import { STEPS } from '@/data/steps';
 import { ACTIONS, formReducer, initialState } from '@/state/formReducer';
 import styles from './App.module.scss';
@@ -12,6 +12,14 @@ import styles from './App.module.scss';
 export default function App() {
   const [state, dispatch] = useReducer(formReducer, initialState);
   const { step } = state;
+
+  const previousStep = useRef(step);
+
+  useEffect(() => {
+    if (previousStep.current === step) return;
+    previousStep.current = step;
+    document.getElementById('step-title')?.focus();
+  }, [step]);
 
   const goToStep = (nextStep) => dispatch({ type: ACTIONS.GO_TO_STEP, step: nextStep });
   const handleNext = () => goToStep(step + 1);
@@ -59,16 +67,10 @@ export default function App() {
             onBack={handleBack}
           />
         );
+      case STEPS.THANKS:
+        return <StepThanks />;
       default:
-        return (
-          <StepLayout
-            title={`Step ${step + 1}`}
-            description="Заглушка"
-            step={step}
-            onSubmit={handleNext}
-            onBack={handleBack}
-          />
-        );
+        return null;
     }
   };
 

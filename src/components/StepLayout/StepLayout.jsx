@@ -10,7 +10,9 @@ export default function StepLayout({ title, description, step, onSubmit, onBack,
   return (
     <form className={styles.form} onSubmit={handleSubmit} noValidate>
       <div className={styles.content}>
-        <h1 className={styles.title}>{title}</h1>
+        <h1 id="step-title" tabIndex={-1} className={styles.title}>
+          {title}
+        </h1>
         <p className={styles.description}>{description}</p>
         {children}
       </div>
