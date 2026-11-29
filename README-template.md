@@ -1,6 +1,8 @@
 # Frontend Mentor - Multi-step form solution
 
-This is a solution to the [Multi-step form challenge on Frontend Mentor](https://www.frontendmentor.io/challenges/multistep-form-YVAnSdqQBJ). Frontend Mentor challenges help you improve your coding skills by building realistic projects.
+This is a solution to
+the [Multi-step form challenge on Frontend Mentor](https://www.frontendmentor.io/challenges/multistep-form-YVAnSdqQBJ).
+Frontend Mentor challenges help you improve your coding skills by building realistic projects.
 
 ## Table of contents
 
@@ -15,9 +17,6 @@ This is a solution to the [Multi-step form challenge on Frontend Mentor](https:/
   - [Useful resources](#useful-resources)
   - [AI Collaboration](#ai-collaboration)
 - [Author](#author)
-- [Acknowledgments](#acknowledgments)
-
-**Note: Delete this note and update the table of contents based on what sections you keep.**
 
 ## Overview
 
@@ -37,95 +36,102 @@ Users should be able to:
 
 ### Screenshot
 
-![](./screenshot.jpg)
-
-Add a screenshot of your solution. The easiest way to do this is to use Firefox to view your project, right-click the page and select "Take a Screenshot". You can choose either a full-height screenshot or a cropped one based on how long the page is. If it's very long, it might be best to crop it.
-
-Alternatively, you can use a tool like [FireShot](https://getfireshot.com/) to take the screenshot. FireShot has a free option, so you don't need to purchase it.
-
-Then crop/optimize/edit your image however you like, add it to your project, and update the file path in the image above.
-
-**Note: Delete this note and the paragraphs above when you add your screenshot. If you prefer not to add a screenshot, feel free to remove this entire section.**
+![Screenshot multi step form ](./screenshot.png)
 
 ### Links
 
-- Solution URL: [Add solution URL here](https://your-solution-url.com)
-- Live Site URL: [Add live site URL here](https://your-live-site-url.com)
+- Solution URL: [GitHub Repo](https://github.com/runny-life/multi-step-form)
+- Live Site URL: [GitHub Pages](https://runny-life.github.io/multi-step-form/)
 
 ## My process
 
 ### Built with
 
-- Semantic HTML5 markup
-- CSS custom properties
-- Flexbox
-- CSS Grid
-- Mobile-first workflow
-- [React](https://reactjs.org/) - JS library
-- [Next.js](https://nextjs.org/) - React framework
-- [Styled Components](https://styled-components.com/) - For styles
-
-**Note: These are just examples. Delete this note and replace the list above with your own choices**
+- Semantic HTML5 markup with accessible form controls (`fieldset`, `legend`, native radio buttons and checkboxes,
+  `aria-*` attributes)
+- [React](https://react.dev/) - JS library (`useReducer` for form state)
+- [Vite](https://vite.dev/) - build tool
+- SCSS modules with a mobile-first workflow
+- Flexbox and CSS Grid
+- [Vitest](https://vitest.dev/) - unit tests for the reducer and helper functions
+- ESLint, Prettier, Husky and lint-staged - code quality and pre-commit checks
+- Conventional Commits
 
 ### What I learned
 
-Use this section to recap over some of your major learnings while working through this project. Writing these out and providing code samples of areas you want to highlight is a great way to reinforce your own knowledge.
+**Managing form state with `useReducer`.** All the form data lives in one place, and components only describe what
+happened by dispatching actions. The reducer is a pure function, which made it easy to cover with tests.
 
-To see how you can add code snippets, see below:
-
-```html
-<h1>Some HTML code I'm proud of</h1>
-```
-
-```css
-.proud-of-this-css {
-  color: papayawhip;
+```js
+case
+ACTIONS.TOGGLE_ADDON
+:
+{
+  const isSelected = state.addonIds.includes(action.addonId);
+  return {
+    ...state,
+    addonIds: isSelected
+      ? state.addonIds.filter((id) => id !== action.addonId)
+      : [...state.addonIds, action.addonId],
+  };
 }
 ```
 
-```js
-const proudOfThisFunc = () => {
-  console.log('🎉');
-};
+**Not storing derived values.** The state keeps only `planId`, `addonIds` and `billing`. Prices and the total are
+calculated from them with a pure `calculateTotal` function, so they can never get out of sync.
+
+**Accessible custom controls.** Plan cards and add-ons are real radio buttons and checkboxes, visually hidden and styled
+through their parent `label`. Keyboard navigation and screen reader support come from the browser, and the selected and
+focus states are drawn with `:has()`.
+
+```scss
+.card {
+  &:has(.input:checked) {
+    border-color: $color-purple-600;
+    background: $color-blue-50;
+  }
+
+  &:has(.input:focus-visible) {
+    outline: 2px solid $color-purple-600;
+    outline-offset: 2px;
+  }
+}
 ```
 
-If you want more help with writing markdown, we'd recommend checking out [The Markdown Guide](https://www.markdownguide.org/) to learn more.
+**Form validation and focus management.** Errors are linked to inputs with `aria-invalid` and `aria-describedby`, focus
+moves to the first invalid field, and after each step change it moves to the step title.
 
-**Note: Delete this note and the content within this section and replace with your own learnings.**
+**Tooling and workflow.** I set up Prettier, Husky and lint-staged, organized SCSS with `@use` (variables and mixins
+injected through Vite), and kept a clean history with small Conventional Commits.
 
 ### Continued development
 
-Use this section to outline areas that you want to continue focusing on in future projects. These could be concepts you're still not completely comfortable with or techniques you found useful that you want to refine and perfect.
-
-**Note: Delete this note and the content within this section and replace with your own plans for continued development.**
+- Component tests with React Testing Library
+- Saving the form state in `sessionStorage` so a page reload does not lose the data
+- Trying TypeScript on a similar project
 
 ### Useful resources
 
-- [Example resource 1](https://www.example.com) - This helped me for XYZ reason. I really liked this pattern and will use it going forward.
-- [Example resource 2](https://www.example.com) - This is an amazing article which helped me finally understand XYZ. I'd recommend it to anyone still learning this concept.
-
-**Note: Delete this note and replace the list above with resources that helped you during the challenge. These could come in handy for anyone viewing your solution or for yourself when you look back on this project in the future.**
+- [useReducer - React docs](https://react.dev/reference/react/useReducer) - helped me understand how reducers and
+  actions fit together.
+- [:has() - MDN](https://developer.mozilla.org/en-US/docs/Web/CSS/:has) - the selector I used to style selected cards
+  without extra classes.
+- [@use - Sass documentation](https://sass-lang.com/documentation/at-rules/use/) - for organizing variables and mixins
+  the modern way.
+- [Conventional Commits](https://www.conventionalcommits.org/) - a simple convention for readable commit history.
+- [Vitest](https://vitest.dev/) - testing setup that works directly with the Vite config.
 
 ### AI Collaboration
 
-Describe how you used AI tools (if any) during this project. This helps demonstrate your ability to work effectively with AI assistants.
+I built this project step by step with Claude acting as a mentor. It proposed the architecture, explained the reasoning
+behind each decision (for example how `useReducer` works) and gave code examples. I set up the project and tooling,
+applied and ran the code, debugged errors (a missing `$` in a price format caught by a unit test, a missing `price`
+field in the add-ons data), checked the result against the design and made the commits.
 
-- What tools did you use (e.g., ChatGPT, Claude, GitHub Copilot)?
-- How did you use them (e.g., debugging, generating boilerplate, brainstorming solutions)?
-- What worked well? What didn't?
-
-**Note: Delete this note and the content above if you didn't use AI, or replace with your own experience.**
+What worked well: detailed explanations, a clear order of small steps and tests that catch mistakes early. What didn't:
+the AI could not see the design files, so I had to verify sizes, colors and spacing against the design myself.
 
 ## Author
 
-- Website - [Add your name here](https://www.your-site.com)
-- Frontend Mentor - [@yourusername](https://www.frontendmentor.io/profile/yourusername)
-- Twitter - [@yourusername](https://www.twitter.com/yourusername)
-
-**Note: Delete this note and add/remove/edit lines above based on what links you'd like to share.**
-
-## Acknowledgments
-
-This is where you can give a hat tip to anyone who helped you out on this project. Perhaps you worked in a team or got some inspiration from someone else's solution. This is the perfect place to give them some credit.
-
-**Note: Delete this note and edit this section's content as necessary. If you completed this challenge by yourself, feel free to delete this section entirely.**
+- GitHub - [@runny-life](https://github.com/runny-life)
+- Frontend Mentor - [@runny-life](https://www.frontendmentor.io/profile/runny-life)
