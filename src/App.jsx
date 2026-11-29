@@ -1,5 +1,5 @@
 import { useEffect, useReducer, useRef } from 'react';
-import Sidebar from '@/components/Sidebar/Sidebar';
+import Sidebar from '@/components/Sidebar/Sidebar.jsx';
 import StepAddons from '@/components/StepAddons/StepAddons';
 import StepInfo from '@/components/StepInfo/StepInfo';
 import StepPlan from '@/components/StepPlan/StepPlan';

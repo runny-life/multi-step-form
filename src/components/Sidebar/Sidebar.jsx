@@ -1,7 +1,7 @@
-import styles from './SideBar.module.scss';
+import styles from './Sidebar.module.scss';
 import { SIDEBAR_STEPS, STEPS } from '@/data/steps.js';
 
-export default function SideBar({ currentStep }) {
+export default function Sidebar({ currentStep }) {
   const activeStep = currentStep === STEPS.THANKS ? STEPS.SUMMARY : currentStep;
 
   return (
