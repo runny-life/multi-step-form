@@ -1,0 +1,53 @@
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: auto;
+  padding: 1rem;
+  background: $color-white;
+
+  @include tablet {
+    padding: 1rem 0 0;
+    background: none;
+  }
+}
+
+.back {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: $color-grey-500;
+  font-weight: $fw-medium;
+
+  &:hover {
+    color: $color-blue-950;
+  }
+}
+
+.next {
+  margin-left: auto;
+  padding: 0.75rem 1.5rem;
+  border: 0;
+  border-radius: 0.25rem;
+  background: $color-blue-950;
+  color: $color-white;
+  font-weight: $fw-medium;
+  transition: opacity 0.2s;
+
+  &:hover {
+    opacity: 0.7;
+  }
+
+  @include tablet {
+    padding: 0.875rem 2rem;
+    border-radius: 0.5rem;
+  }
+}
+
+.confirm {
+  background: $color-purple-600;
+
+  &:hover {
+    background: $color-purple-400;
+  }
+}
